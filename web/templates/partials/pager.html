@@ -1,0 +1,9 @@
+{{define "pager"}}
+{{if gt .Total 1}}
+<nav class="pager" aria-label="Страницы">
+  {{if .PrevURL}}<a class="btn btn-ghost" href="{{.PrevURL}}">← Назад</a>{{else}}<span></span>{{end}}
+  <span class="muted">{{.Page}} / {{.Total}}</span>
+  {{if .NextURL}}<a class="btn btn-ghost" href="{{.NextURL}}">Вперёд →</a>{{else}}<span></span>{{end}}
+</nav>
+{{end}}
+{{end}}

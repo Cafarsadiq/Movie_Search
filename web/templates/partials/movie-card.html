@@ -1,0 +1,15 @@
+{{define "movie-card"}}
+<a class="card" href="/movie/{{.ID}}">
+  {{with .PosterURL "w342"}}
+  <img src="{{.}}" alt="{{$.Title}}" loading="lazy">
+  {{else}}
+  <div class="card-noposter">Нет постера</div>
+  {{end}}
+  <div class="card-info">
+    <span class="card-title">{{.Title}}</span>
+    <span class="muted">
+      {{if .Year}}{{.Year}} · {{end}}{{printf "%.1f" .VoteAverage}}
+    </span>
+  </div>
+</a>
+{{end}}

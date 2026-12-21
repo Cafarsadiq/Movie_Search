@@ -1,0 +1,37 @@
+{{define "content"}}
+<a class="back" href="/">{{if .En}}← Back to search{{else}}← Назад к поиску{{end}}</a>
+
+<div class="details">
+  {{with .Data.PosterURL "w500"}}
+  <img class="details-poster" src="{{.}}" alt="{{$.Data.Title}}">
+  {{end}}
+
+  <div class="details-body">
+    <h1>
+      {{.Data.Title}}
+      {{if .Data.Year}}<span class="muted">({{.Data.Year}})</span>{{end}}
+    </h1>
+
+    {{if .Data.Tagline}}
+    <p class="tagline">{{.Data.Tagline}}</p>
+    {{end}}
+
+    <div class="meta">
+      <span class="badge">{{if .En}}Rating{{else}}Рейтинг{{end}} {{printf "%.1f" .Data.VoteAverage}}</span>
+      {{if .Data.Runtime}}
+      <span class="badge">{{.Data.Runtime}} {{if .En}}min{{else}}мин{{end}}</span>
+      {{end}}
+      {{range .Data.Genres}}
+      <span class="badge badge-genre">{{.Name}}</span>
+      {{end}}
+    </div>
+
+    <h2>{{if .En}}Overview{{else}}Описание{{end}}</h2>
+    {{if .Data.Overview}}
+    <p>{{.Data.Overview}}</p>
+    {{else}}
+    <p class="muted">{{if .En}}No overview yet.{{else}}Описание пока не добавлено.{{end}}</p>
+    {{end}}
+  </div>
+</div>
+{{end}}

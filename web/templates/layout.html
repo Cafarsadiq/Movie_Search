@@ -1,0 +1,34 @@
+{{define "base"}}
+<!DOCTYPE html>
+<html lang="{{if .En}}en{{else}}ru{{end}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}} — MovieSearch</title>
+  <link rel="stylesheet" href="/static/style.css?v=5">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="/">MovieSearch</a>
+      <nav class="nav">
+        <a href="/" {{if eq .Active "search"}}class="active"{{end}}>{{if .En}}Search{{else}}Поиск{{end}}</a>
+        <a href="/popular" {{if eq .Active "popular"}}class="active"{{end}}>{{if .En}}Popular{{else}}Популярное{{end}}</a>
+        <a class="lang-btn" href="/lang/en">EN</a>
+        <a class="lang-btn" href="/lang/ru">RU</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {{template "content" .}}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>{{if .En}}Data:{{else}}Данные:{{end}} <a href="https://themoviedb.org" target="_blank" rel="noopener">The Movie Database (TMDB)</a></p>
+    </div>
+  </footer>
+</body>
+</html>
+{{end}}

@@ -1,0 +1,15 @@
+{{define "content"}}
+<h1>{{if .En}}Popular{{else}}Популярное{{end}}</h1>
+
+{{if .Data.Error}}
+<p class="alert">{{.Data.Error}}</p>
+{{end}}
+
+<div class="grid">
+  {{range .Data.Movies}}
+  {{template "movie-card" .}}
+  {{end}}
+</div>
+{{template "pager" .Data.Pager}}
+{{end}}
+

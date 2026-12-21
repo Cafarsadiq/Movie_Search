@@ -1,0 +1,24 @@
+{{define "content"}}
+<div class="hero">
+  <h1>{{if .En}}Movie search{{else}}Поиск фильмов{{end}}</h1>
+  <form class="search" method="get" action="/">
+    <input id="search-input" type="search" name="q" value="{{.Data.Query}}" placeholder="{{if .En}}Movie title{{else}}Название фильма{{end}}" autofocus>
+    <button class="btn" type="submit">{{if .En}}Search{{else}}Найти{{end}}</button>
+  </form>
+</div>
+
+{{if .Data.Error}}
+<p class="alert">{{.Data.Error}}</p>
+{{else if .Data.Movies}}
+<div class="grid">
+  {{range .Data.Movies}}
+  {{template "movie-card" .}}
+  {{end}}
+</div>
+{{template "pager" .Data.Pager}}
+{{else if .Data.Searched}}
+<p class="muted center">{{if .En}}Nothing found for «{{.Data.Query}}».{{else}}По запросу «{{.Data.Query}}» ничего не найдено.{{end}}</p>
+{{else}}
+<p class="muted center">{{if .En}}Enter a movie title or open <a href="/popular">popular</a>.{{else}}Введите название фильма или откройте <a href="/popular">популярное</a>.{{end}}</p>
+{{end}}
+{{end}}
