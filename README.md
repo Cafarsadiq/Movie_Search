@@ -1,12 +1,6 @@
-## Запуск в Docker
-
-```bash
-make docker-build
-make docker-run
-```
 # MovieSearch
 
-Small Go web app for searching movies and browsing popular titles in the TMDB API. Supports switching between Russian and English (saved in a cookie) and caches API responses in memory
+Go web app for searching movies and browsing popular titles in the TMDB API. Supports switching between Russian and English (saved in a cookie) and caches API responses in memory
 
 ## Stack
 
